@@ -24,6 +24,7 @@ implementation, and no shared code between runs:
 | 07 | Ecliptic Orrery | Claude Opus 5.5 | [`/ecliptic/`](https://bfox55.github.io/solaris/ecliptic/) |
 | 08 | Perihelion | Claude Fable 5.2 | [`/perihelion/`](https://bfox55.github.io/solaris/perihelion/) |
 | 09 | Orrery (Hermes) | Qwen3.8-27B, abliterated GGUF (local, via Hermes) | [`/hermes-orrery/`](https://bfox55.github.io/solaris/hermes-orrery/) |
+| 10 | Orrery (Qwen 4) | Qwen 4, local via Hermes (test run) | [`/qwen4-orrery/`](https://bfox55.github.io/solaris/qwen4-orrery/) |
 
 ## Layout
 
