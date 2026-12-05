@@ -460,6 +460,27 @@
         "Files": "1 self-contained",
         "Tests": "none"
       }
+    },
+    {
+      model: "Qwen 4, local via Hermes (test run)",
+      date: "2026-12-04",
+      name: "Orrery (Qwen 4)",
+      href: "qwen4-orrery/",
+      src: "https://github.com/bfox55/solaris/tree/master/qwen4-orrery",
+      standout: "Glassmorphic HUD with a log-scale time-warp slider (real-time to ~1.4 yr/s), six presets and a reverse-time toggle; a body card that pairs live heliocentric distance with vis-viva orbital speed in km/s; an eased camera fly that lands on a focused planet and then rides along with it; per-planet axial tilt including Uranus's sideways roll; a planet-size exaggeration slider; and full keyboard control (space, left/right, R, O/L/B, 0-9, Esc) plus deep-linkable URL params (?speed=, ?focus=, ?belt=0). The 2,000-object asteroid belt is propagated per-rock on its own Kepler orbit, and every surface — banded gas giants, Earth's continents and ice caps, the cratered Moon, Saturn's rings with a Cassini-division gap — is generated procedurally at runtime with zero texture assets.",
+      tradeoff: "Static J2000 approximate elements with no secular drift rates, so accuracy fades away from 1800-2050. Planet and Moon sizes, and the Moon's distance, are exaggerated for visibility and adjustable only over 0.5-3x (no true-scale toggle). No unit tests — correctness was checked with headless-Chrome renders at desktop and mobile viewports plus DOM assertions on HUD state.",
+      spec: {
+        "Element set": "JPL J2000 approximate elements (8 dp), static",
+        "Secular rates": "no",
+        "Solver": "Newton–Raphson on M = E − e·sin E (10 it)",
+        "Velocity": "vis-viva, km/s (live)",
+        "Bodies": "Sun + 8 planets + Moon + 2,000 belt objects on Kepler orbits",
+        "Axial tilt": "per planet",
+        "Starfield": "unseeded PRNG, ~9.7k points in 2 size layers + tilted galactic band",
+        "three.js": "0.160.0 from unpkg",
+        "Files": "1 self-contained",
+        "Tests": "none — headless render + DOM checks"
+      }
     }
   ];
 
