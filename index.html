@@ -481,6 +481,27 @@
         "Files": "1 self-contained",
         "Tests": "none — headless render + DOM checks"
       }
+    },
+    {
+      model: "Qwen 4 (NVFP4), local via Hermes",
+      date: "2026-12-05",
+      name: "Orrery (Qwen 4 NVFP4)",
+      href: "cosmos-qwen4-nvfp4/",
+      src: "https://github.com/bfox55/solaris/tree/master/cosmos-qwen4-nvfp4",
+      standout: "Bloom post-processing on a half-float MSAA target with ACES tone mapping, plus fresnel atmosphere rim-glow on Earth, Venus and Mars. Seven procedurally textured moons (Moon, the four Galileans, Titan, retrograde Triton) are clickable and followable; Saturn's rings carry a Cassini and Encke division baked into a 1024px gradient strip, with faint Uranian rings alongside. The sky is a Milky Way band with a concentrated galactic bulge, five nebula sprites and a twinkle-shader starfield of ~16.5k points; a 1,600-rock asteroid belt is propagated per-rock on inclined orbits. Time runs backwards or forwards (reverse toggle, Now snap), and the info card pairs live heliocentric distance with vis-viva speed in km/s. Click-to-focus flies the camera in with an easing curve and then rides along with the planet; an intro glide sets the opening shot. Glassmorphic HUD with switch toggles, a left body dock and a mobile bottom-sheet reflow. Zero texture assets — every surface is canvas-generated at runtime.",
+      tradeoff: "Static J2000 approximate elements with no secular drift, so accuracy fades away from 1800-2050. Distances are radially compressed (88·AU^0.56) with no true-scale toggle, so ellipse shapes survive but absolute spacing is not to scale. The 0.1 s frame-dt clamp keeps the clock honest across tab switches but makes warp rate frame-rate-limited below ~10 fps. No interactive playtest on real hardware; correctness was checked with headless-Chrome renders at desktop and mobile viewports, pixel-luminance stats on the glow, and DOM assertions through debug hooks. No unit tests.",
+      spec: {
+        "Element set": "JPL J2000 approximate elements (8 dp), static",
+        "Secular rates": "no",
+        "Solver": "Newton–Raphson on M = E − e·sin E (10 it, M normalized)",
+        "Velocity": "vis-viva, km/s (live)",
+        "Bodies": "Sun + 8 planets + 7 moons + 1,600 belt objects + Milky Way band",
+        "Axial tilt": "per planet",
+        "Starfield": "unseeded PRNG, ~16.5k points, twinkle shader + galactic band + bulge + 5 nebula sprites",
+        "three.js": "0.160.0 from jsDelivr",
+        "Files": "1 self-contained",
+        "Tests": "none — headless render + pixel stats + DOM checks"
+      }
     }
   ];
 
