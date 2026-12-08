@@ -502,6 +502,28 @@
         "Files": "1 self-contained",
         "Tests": "none — headless render + pixel stats + DOM checks"
       }
+    },
+
+    {
+      model: "Qwen3.8-27B, abliterated GGUF (local, via Hermes)",
+      date: "2026-12-08",
+      name: "Orrery (Hermes II)",
+      href: "hermes-orrery-2/",
+      src: "https://github.com/bfox55/solaris/tree/master/hermes-orrery-2",
+      standout: "Procedural canvas textures on every body — banded gas giants with a Jovian spot, Earth with continents, ice caps and a drifting cloud layer — plus Saturn's rings with radial UV remapping, a tidally locked Moon, and a 2,400-object asteroid belt whose members each orbit at their own Keplerian rate, thinned by Kirkwood gaps. Click any world and the camera follows it while the card reads live vis-viva velocity and heliocentric distance; labels declutter themselves instead of piling up at the Sun.",
+      tradeoff: "No committed test suite — verification was ad-hoc (headless screenshots, a one-off speed-format harness, live DOM checks) and lives in NOTES.md rather than reproducible assertions. Body spin is capped at about 2.2 rad/s so extreme time-warp doesn't strobe, meaning rotation is not exact at those speeds.",
+      spec: {
+        "Element set": "J2000 Keplerian approximate, static",
+        "Secular rates": "no",
+        "Solver": "Newton–Raphson on M = E − e·sin E, 8 iter",
+        "Velocity": "vis-viva, km/s, live in card",
+        "Bodies": "8 planets + Pluto + Moon + asteroid belt",
+        "Axial tilt": "per planet",
+        "Starfield": "seeded PRNG (mulberry32), galactic band",
+        "three.js": "vendored r160 module + addons",
+        "Files": "index.html, app.js, NOTES.md + vendor",
+        "Tests": "none committed — ad-hoc verified"
+      }
     }
   ];
 
