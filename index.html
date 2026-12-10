@@ -505,7 +505,7 @@
     },
 
     {
-      model: "Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti, local via Hermes",
+      model: "Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti, local via Hermes, thinking low",
       date: "2026-12-08",
       name: "Orrery (Hermes II)",
       href: "hermes-orrery-2/",
@@ -523,6 +523,27 @@
         "three.js": "vendored r160 module + addons",
         "Files": "index.html, app.js, NOTES.md + vendor",
         "Tests": "none committed — ad-hoc verified"
+      }
+    },
+    {
+      model: "Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti, local via Hermes, thinking xhigh",
+      date: "2026-12-09",
+      name: "Orrery (Hermes III)",
+      href: "hermes-orrery-3/",
+      src: "https://github.com/bfox55/solaris/tree/master/hermes-orrery-3",
+      standout: "The phone-first HUD of the bench: glass panels collapse behind one toggle, four display switches (orbits, labels, belt, Milky Way), focus chips, a follow camera with eased fly-to, and a log time-warp slider from 0.1 to ~4,000 days/sec with 1d/1w/1mo/1yr presets plus a NOW snap. Orbit lines are sampled from the same Kepler transform that places each planet (J2000 a, e, i, Ω, ω, Newton–Raphson), so a planet can never sit off its own line. Every surface is canvas-generated at runtime — banded gas giants with a Jovian spot, Earth continents with ice caps and a drifting cloud layer, Saturn's rings with radial UV remap carrying Cassini and Encke gaps — and the belt thins at the real Kirkwood gaps. Per-planet obliquity with sidereal spin, including retrograde Venus and Uranus; bloom and ACES tone mapping keep the sun glowing without making planets luminous.",
+      tradeoff: "No vis-viva velocity readout (Kepler placement only) and no moons beyond Earth's Moon — run 12's live speed card is something this one gives up. Distances are radially compressed (62·AU^0.72) with no true-scale toggle and planet radii are art-directed, so absolute spacing is not to scale. Static J2000 elements, no secular drift. three.js loads from a CDN via import map instead of vendored, so the directory needs internet. No committed test suite — verification was ad-hoc headless probes (zero-error boot, frame advancement, per-body position deltas) plus screenshot review, recorded in hermes-orrery-3/NOTES.md.",
+      spec: {
+        "Element set": "J2000 Keplerian approximate (a, e, i, Ω, ω), static",
+        "Secular rates": "no",
+        "Solver": "Newton–Raphson on M = E − e·sin E (8 it)",
+        "Velocity": "not computed (Kepler placement, no vis-viva)",
+        "Bodies": "Sun + 8 planets + Pluto + Moon + belt with Kirkwood gaps",
+        "Axial tilt": "per planet, real obliquity + sidereal spin",
+        "Starfield": "seeded PRNG (mulberry32), 14k points + galactic band + Milky Way glow",
+        "three.js": "0.160.0 from jsDelivr (import map, not vendored)",
+        "Files": "index.html + style.css + main.js + NOTES.md",
+        "Tests": "none committed — ad-hoc headless verified"
       }
     }
   ];
