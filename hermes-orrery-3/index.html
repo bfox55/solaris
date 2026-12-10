@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ORRERY — Solar System Simulation</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="css2d"></div>
+  <div id="vignette"></div>
+
+  <button id="hud-toggle" class="hud-toggle" aria-label="Toggle interface">☰</button>
+
+  <div id="hud">
+    <!-- Brand -->
+    <header class="brand panel">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <h1>ORRERY</h1>
+        <p>solar system · live Keplerian orbits</p>
+      </div>
+    </header>
+
+    <!-- Time controls -->
+    <section class="panel controls" id="time-panel">
+      <div class="row spread">
+        <div class="clock">
+          <span class="label">Simulated date</span>
+          <span class="value" id="date-readout">—</span>
+        </div>
+        <div class="rate">
+          <span class="label">Rate</span>
+          <span class="value accent" id="rate-readout">—</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <input type="range" id="speed" min="0" max="1000" value="373" step="1" />
+      </div>
+
+      <div class="row spread wrap">
+        <div class="btn-group">
+          <button id="btn-pause" class="btn primary" title="Play / pause (space)">⏸ Pause</button>
+          <button id="btn-reset" class="btn" title="Reset to today">↺ Now</button>
+        </div>
+        <div class="btn-group presets">
+          <button class="btn chip" data-days="1">1d/s</button>
+          <button class="btn chip" data-days="7">1w/s</button>
+          <button class="btn chip" data-days="30">1mo/s</button>
+          <button class="btn chip" data-days="365">1yr/s</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body selector -->
+    <section class="panel bodies" id="bodies-panel">
+      <span class="label">Focus</span>
+      <div class="body-list" id="body-list"></div>
+    </section>
+
+    <!-- Info panel -->
+    <section class="panel info" id="info-panel">
+      <div class="info-head">
+        <span class="dot" id="info-dot"></span>
+        <h2 id="info-name">Select a body</h2>
+      </div>
+      <p class="info-type" id="info-type">Tap a planet, a list item, or the scene.</p>
+      <div class="info-grid" id="info-grid"></div>
+      <p class="info-fact" id="info-fact"></p>
+      <div class="row">
+        <button id="btn-follow" class="btn primary">◎ Follow</button>
+        <button id="btn-overview" class="btn">⤢ Overview</button>
+      </div>
+    </section>
+
+    <!-- Toggles -->
+    <section class="panel toggles">
+      <label class="switch"><input type="checkbox" id="t-orbits" checked /><span></span>Orbits</label>
+      <label class="switch"><input type="checkbox" id="t-labels" checked /><span></span>Labels</label>
+      <label class="switch"><input type="checkbox" id="t-belt" checked /><span></span>Asteroid belt</label>
+      <label class="switch"><input type="checkbox" id="t-galaxy" checked /><span></span>Milky Way</label>
+    </section>
+
+    <footer class="foot">
+      Distances compressed for viewing · periods, eccentricities &amp; inclinations true to J2000 elements.
+    </footer>
+  </div>
+
+  <div id="err-overlay" hidden><pre id="err-text"></pre></div>
+
+  <script>
+    // Surface fatal module/CDN errors instead of a black screen.
+    window.__errors = [];
+    window.addEventListener('error', (e) => {
+      window.__errors.push(String(e.message || e));
+      const ov = document.getElementById('err-overlay');
+      const tx = document.getElementById('err-text');
+      if (ov && tx) { ov.hidden = false; tx.textContent = window.__errors.join('\n'); }
+    });
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

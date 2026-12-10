@@ -26,7 +26,8 @@ implementation, and no shared code between runs:
 | 09 | Orrery (Hermes) | Qwen3.8-27B, abliterated GGUF (local, via Hermes) | [`/hermes-orrery/`](https://bfox55.github.io/solaris/hermes-orrery/) |
 | 10 | Orrery (Qwen 4) | Qwen 4, local via Hermes (test run) | [`/qwen4-orrery/`](https://bfox55.github.io/solaris/qwen4-orrery/) |
 | 11 | Orrery (Qwen 4 NVFP4) | Qwen 4 (NVFP4), local via Hermes | [`/cosmos-qwen4-nvfp4/`](https://bfox55.github.io/solaris/cosmos-qwen4-nvfp4/) |
-| 12 | Orrery (Hermes II) | Qwen3.8-27B, abliterated GGUF (local, via Hermes) | [`/hermes-orrery-2/`](https://bfox55.github.io/solaris/hermes-orrery-2/) |
+| 12 | Orrery (Hermes II) | Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti (local, via Hermes, thinking low) | [`/hermes-orrery-2/`](https://bfox55.github.io/solaris/hermes-orrery-2/) |
+| 13 | Orrery (Hermes III) | Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti (local, via Hermes, thinking xhigh) | [`/hermes-orrery-3/`](https://bfox55.github.io/solaris/hermes-orrery-3/) |
 
 ## Layout
 
