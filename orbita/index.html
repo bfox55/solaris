@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#050810">
+    <title>Orbita — Solar System</title>
+    <link rel="icon" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2044%2044'%20fill='none'%3e%3cg%20transform='rotate(-36%2022%2022)'%3e%3ccircle%20cx='22'%20cy='22'%20r='13.4'%20stroke='%23fff'%20stroke-width='2.4'/%3e%3cpath%20d='M9.3%2017.2C-5%2020.9-2%2028.8%2022%2028.8S49%2021%2034.7%2017.2'%20stroke='%23fff'%20stroke-width='2.3'%20stroke-linecap='round'/%3e%3ccircle%20cx='22'%20cy='20'%20r='4.7'%20fill='%23ffb354'/%3e%3c/g%3e%3c/svg%3e" type="image/svg+xml">
+    <script type="module" crossorigin src="/solaris/orbita/assets/index-Cdfrou5c.js"></script>
+    <link rel="modulepreload" crossorigin href="/solaris/orbita/assets/three-core-B_0__Tcx.js">
+    <link rel="stylesheet" crossorigin href="/solaris/orbita/assets/index-BBjJTC20.css">
+  </head>
+  <body>
+    <main aria-label="Interactive space simulation">
+      <canvas id="space" aria-label="Drag to orbit, scroll or pinch to zoom. Select objects by clicking or using Search."></canvas>
+      <div id="labels"></div>
+      <div id="shade"></div>
+      <header>
+        <a href="/" id="home" aria-label="Orbita home">
+          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2044%2044'%20fill='none'%3e%3cg%20transform='rotate(-36%2022%2022)'%3e%3ccircle%20cx='22'%20cy='22'%20r='13.4'%20stroke='%23fff'%20stroke-width='2.4'/%3e%3cpath%20d='M9.3%2017.2C-5%2020.9-2%2028.8%2022%2028.8S49%2021%2034.7%2017.2'%20stroke='%23fff'%20stroke-width='2.3'%20stroke-linecap='round'/%3e%3ccircle%20cx='22'%20cy='20'%20r='4.7'%20fill='%23ffb354'/%3e%3c/g%3e%3c/svg%3e" alt="" width="40" height="40"><span>ORBITA</span>
+        </a>
+        <span class="divider"></span>
+        <button id="view" data-panel="views" aria-expanded="false"><span>Solar System</span><i data-i="ChevronDown"></i></button>
+        <nav aria-label="Tools">
+          <button id="search" class="glass" data-panel="finder" aria-label="Search objects" aria-expanded="false">
+            <i data-i="Search"></i><span>Search</span><kbd>/</kbd>
+          </button>
+          <button id="sound" class="glass circle" aria-label="Enable ambient sound" aria-pressed="false" data-tip><i data-i="VolumeX"></i></button>
+          <button id="fullscreen" class="glass circle" aria-label="Enter fullscreen" data-tip><i data-i="Maximize"></i></button>
+        </nav>
+      </header>
+      <div class="zoom">
+        <div class="glass">
+          <button id="plus" aria-label="Zoom in" data-tip><i data-i="Plus"></i></button>
+          <button id="minus" aria-label="Zoom out" data-tip><i data-i="Minus"></i></button>
+        </div>
+        <button class="glass circle" id="reset" aria-label="Reset view" data-tip><i data-i="Scan"></i></button>
+      </div>
+      <footer>
+        <button id="help" data-panel="controls" aria-label="Controls" aria-expanded="false"><i data-i="CircleHelp"></i><span>Controls</span></button>
+        <div id="timebar" class="glass">
+          <button id="date" data-panel="calendar" aria-expanded="false">
+            <i data-i="CalendarDays"></i>
+            <span><strong id="day"></strong><small id="utc"></small></span>
+          </button>
+          <span class="divider"></span>
+          <div class="playback">
+            <button id="slower" aria-label="Decrease speed" data-tip><i data-i="Rewind"></i></button>
+            <button id="play" aria-label="Pause" data-tip><i data-i="Pause"></i></button>
+            <button id="faster" aria-label="Increase speed" data-tip><i data-i="FastForward"></i></button>
+          </div>
+          <span class="divider"></span>
+          <div class="rate">
+            <output id="rate" for="speed"></output>
+            <div class="track">
+              <div id="ruler"></div>
+              <input type="range" min="0" step="1" id="speed" aria-label="Simulation speed">
+            </div>
+          </div>
+          <button id="now" aria-label="Return to now" data-tip><i data-i="RotateCcw"></i></button>
+        </div>
+        <button id="layers" data-panel="display" aria-label="Layers" aria-expanded="false" class="glass">
+          <i data-i="Layers"></i><span>Layers</span><i data-i="ChevronUp"></i>
+        </button>
+      </footer>
+      <aside id="details" class="glass" hidden>
+        <div class="detail-head">
+          <div><span id="kind"></span><h1 id="name"></h1></div>
+          <button id="close" aria-label="Close details"><i data-i="X"></i></button>
+        </div>
+        <dl>
+          <div><dt>Diameter</dt><dd id="diameter"></dd></div>
+          <div><dt id="distanceLabel">Distance to Sun</dt><dd id="distance"></dd></div>
+          <div><dt>Rotation period</dt><dd id="rotation"></dd></div>
+          <div><dt>Orbital period</dt><dd id="year"></dd></div>
+        </dl>
+        <div class="detail-nav">
+          <button id="prevBody" aria-label="Previous object"><i data-i="ChevronLeft"></i></button>
+          <button id="overview"><i data-i="Orbit"></i>Overview</button>
+          <button id="nextBody" aria-label="Next object"><i data-i="ChevronRight"></i></button>
+        </div>
+      </aside>
+      <section id="views" class="glass popup" hidden aria-label="Choose view">
+        <h2>Explore</h2>
+        <button><i data-i="Orbit"></i>Solar System</button>
+        <button><i data-i="OrbitSpiral"></i>Milky Way</button>
+        <button><i data-i="Sparkles"></i>Universe</button>
+      </section>
+      <section id="finder" class="glass popup" hidden>
+        <div class="search-input"><i data-i="Search"></i>
+          <input type="search" id="query" autocomplete="off" placeholder="Find an object" aria-label="Find an object">
+          <button aria-label="Close search" data-dismiss><i data-i="X"></i></button>
+        </div>
+        <div id="results"></div>
+      </section>
+      <section id="display" class="glass popup" aria-label="Layers" hidden><h2>Layers</h2></section>
+      <section id="calendar" class="glass popup" hidden>
+        <form id="date-form">
+          <h2>Simulation date <span>UTC</span></h2>
+          <input aria-label="Simulation date" required type="date" min="1000-01-01" max="3000-12-31" id="jump-date">
+          <input aria-label="Simulation time" required type="time" id="jump-time">
+          <div class="form-actions"><button type="button" id="today">Now</button><button class="primary">Set date</button></div>
+        </form>
+      </section>
+      <section id="controls" class="glass popup" hidden>
+        <div class="detail-head"><h2>Controls</h2><button data-dismiss aria-label="Close controls"><i data-i="X"></i></button></div>
+        <dl>
+          <div><dt>Orbit camera</dt><dd>Drag</dd></div>
+          <div><dt>Zoom</dt><dd>Scroll or pinch</dd></div>
+          <div><dt>Focus on object</dt><dd>Click or tap</dd></div>
+          <div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+          <div><dt>Change speed</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+          <div><dt>Search</dt><dd><kbd>/</kbd></dd></div>
+          <div><dt>Reset view</dt><dd><kbd>Esc</kbd></dd></div>
+        </dl>
+        <p>Move the speed slider left of center to reverse time. In galaxy views, Myr means one million years.</p>
+        <p>Planet sizes are enlarged and distances compressed. Orbits use <a target="_blank" rel="noopener" href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL data</a>. Galaxy views are illustrative.</p>
+        <p>Textures by <a target="_blank" rel="noopener" href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      </section>
+      <p id="error" role="alert" hidden>WebGL 2 couldn’t start. Enable hardware acceleration or try another browser to explore Orbita.</p>
+    </main>
+  </body>
+</html>
