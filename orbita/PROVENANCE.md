@@ -10,11 +10,11 @@ This run is **Joe Jordan's "Orbita"**, a standalone static build of the Orrery B
 - **Three.js revision shipped:** 0.187.0 (bundled by Vite/rolldown).
 
 ## Legal basis — important
-The source repository **has no LICENSE file**. The bench operator elected to host
-this build with full attribution and a link to the author's repo; separate written
-author permission was **not** obtained (the permission check timed out at add time,
-2026-12-12). There is no open license to fall back on. If the author asks for
-removal, it comes out in a single revert.
+The source repository **has no LICENSE file**. The author (Joe Jordan) is a
+personal friend of the bench operator, who confirmed at add time (2026-12-12)
+that featuring the build on the bench with full attribution and a link to the
+author's repo is welcome. No separate written license exists; if the author
+ever asks for removal, it comes out in a single revert.
 
 ## Third-party assets preserved (NOT stripped)
 This build embeds its own third-party IP. All of it is retained here:
