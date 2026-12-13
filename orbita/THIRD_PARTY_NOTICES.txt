@@ -1,0 +1,11 @@
+Orbita (https://github.com/joejordan/solar-system) — third-party material in this build.
+
+- three.js 0.187.0 — MIT license — see three-LICENSE.txt
+- Lucide icons — ISC license — see lucide-LICENSE.txt
+- Inter typeface — SIL Open Font License 1.1 — see fonts-inter-LICENSE.txt
+- Space Grotesk typeface — SIL Open Font License 1.1 — see fonts-space-grotesk-LICENSE.txt
+- Planet, Sun, Moon, ring, cloud and sky maps — Solar System Scope (https://www.solarsystemscope.com/textures/) — CC BY 4.0 — maps retained unmodified
+- Orbital elements and rates — JPL Solar System Dynamics, "Approximate Positions of the Planets" tables 2a/2b (https://ssd.jpl.nasa.gov/planets/approx_pos.html)
+
+License texts for three.js, Lucide and the fonts were pulled from the source's
+dependencies; neither the build nor the source repo ships them.

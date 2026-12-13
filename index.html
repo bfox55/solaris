@@ -545,6 +545,28 @@
         "Files": "index.html + style.css + main.js + NOTES.md",
         "Tests": "none committed — ad-hoc headless verified"
       }
+    },
+    {
+      model: "GPT-6.3 Astra",
+      date: "2026-12-12",
+      name: "Orbita",
+      href: "orbita/",
+      src: "https://github.com/joejordan/solar-system",
+      standout: "The only build that zooms all the way out: one app spans Solar System → Milky Way → Universe, each scale on its own clock (simulated date below, elapsed millions of years above). JPL Tables 2a/2b elements with per-century rates plus periodic correction terms for the giant planets, a Moon on a precessing mean orbit, Newton–Raphson Kepler, and a date jump anywhere in 1000–3000 with reverse, pause and preset speeds. Search (/) follows any body; the glass HUD adds ambient sound, fullscreen and touch controls. Ships 6 passing tests on its orbital and time maths.",
+      tradeoff: "Orbits are display-compressed and bodies enlarged independently — no true-scale toggle, so spacing is not to scale. Tables 2a/2b are approximate: the author calls the model \"unsuitable for predicting eclipses or transits,\" yet the date jump spans 1000–3000. No vis-viva velocity readout. The Milky Way and Universe views are illustrative, not surveys.",
+      credit: "Built by Joe Jordan (joejordan.net), generated with GPT-6.3 Astra. The source repo has no license file, so the bench hosts it with full attribution and a link to the author's repo (see orbita/PROVENANCE.md). Fully self-contained build: three.js 0.187 and the app bundled by Vite, no CDN; Solar System Scope planet textures (CC BY 4.0), Inter + Space Grotesk (SIL OFL) and JPL orbital data kept intact. It is the author's work, not ours.",
+      spec: {
+        "Element set": "JPL Tables 2a/2b (approximate positions) + rates",
+        "Secular rates": "yes — per-century rates + giant-planet correction terms",
+        "Solver": "Newton–Raphson on M = E − e·sin E (7 it, 1e-11 tol)",
+        "Velocity": "not computed (Kepler placement, no vis-viva)",
+        "Bodies": "Sun + 8 planets + Moon (precessing mean orbit) + procedural belt",
+        "Axial tilt": "per planet, real obliquity + sidereal spin",
+        "Starfield": "8K Milky Way panorama + procedural stars, not a catalog",
+        "three.js": "bundled 0.187.0 via Vite, no CDN",
+        "Files": "index.html + 19 assets (JS/CSS/fonts/textures)",
+        "Tests": "yes — 6 on source (node --test); build ships none"
+      }
     }
   ];
 
