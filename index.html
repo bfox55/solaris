@@ -567,6 +567,27 @@
         "Files": "index.html + 19 assets (JS/CSS/fonts/textures)",
         "Tests": "yes — 6 on source (node --test); build ships none"
       }
+    },
+    {
+      model: "Qwen4-35B-A3B Heretic (NVFP4 weights, nvfp4 KV cache), Basalt on one RTX 5060 Ti, local via Hermes, thinking low",
+      date: "2026-12-17",
+      name: "Orrery (Hermes IV)",
+      href: "hermes-orrery-4/",
+      src: "https://github.com/bfox55/solaris/tree/master/hermes-orrery-4",
+      standout: "The bench's single-file build: three.js r128 and its OrbitControls inlined into one HTML that opens from a double-click, no CDN or server. Real Kepler placement from static J2000 elements with orbit lines sampled from the same transform, so a planet can never sit off its own line; live vis-viva velocity and heliocentric distance in the info card; nine moons on true periods (Triton retrograde); Saturn's rings with a Cassini division plus faint Uranus rings; every surface painted to canvas at runtime — banded gas giants with a Jovian spot, Earth continents with ice caps, drifting clouds and a fresnel atmosphere rim, asteroid and Kuiper belts. Time control spans real-time to 3,000 days/sec with presets, reverse and pause; follow camera with eased fly-to; labels declutter themselves; glass HUD with keyboard shortcuts and a self-releasing follow chip.",
+      tradeoff: "Distances are radially compressed (6.5·AU^0.62) and body radii art-directed, so absolute spacing and sizes are not to scale and there is no true-scale toggle. Static J2000 elements — no secular drift, no Pluto. Sidereal spin runs at true rate uncapped, so planet rotation strobes at extreme warp. Sun glow is additive sprites rather than bloom post-processing. three.js vendored at r128, older than some runs' r160/0.187. No committed test suite — verification was ad-hoc (zero-error boot, frame advancement, follow camera, pause freeze, reverse, live vis-viva updates, warp-rate angular delta ≈31.7°/s at 30 d/s vs ≈29.6° theoretical, three-viewport screenshots) plus a sha256 check that shipped bytes equal a fresh assembly; recorded in NOTES.md.",
+      spec: {
+        "Element set": "J2000 Keplerian approximate (a, e, i, Ω, ω), static",
+        "Secular rates": "no",
+        "Solver": "Newton–Raphson on M = E − e·sin E (10 it)",
+        "Velocity": "vis-viva, km/s, live in card",
+        "Bodies": "Sun + 8 planets + 9 moons + Saturn/Uranus rings + asteroid & Kuiper belts",
+        "Axial tilt": "per planet, real obliquity + sidereal spin (retrograde Venus/Uranus)",
+        "Starfield": "seeded PRNG (mulberry32): 12k dim + 1.2k bright + 9k galactic-band points, nebula sprites",
+        "three.js": "r128 UMD + OrbitControls vendored inline — single self-contained HTML, no CDN",
+        "Files": "index.html + NOTES.md",
+        "Tests": "none committed — ad-hoc verified"
+      }
     }
   ];
 
