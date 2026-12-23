@@ -42,11 +42,18 @@
 
 - 29 of 29 tests pass (`npm test`). They compare positions with JPL Horizons: planets within 0.25°, the
   Moon within 0.1°, Ceres within 4°, and the 2 August 2027 eclipse shadow landing on Egypt.
-- Loaded from a subpath in Chrome at 1440×900 and 390×844: no page errors, failed requests or outside
-  requests. About 60 fps on an RTX 5060 Ti. Play, pause, reverse, true scale and every zoom stop work.
+- Loaded from a subpath in Chrome with the Vulkan backend at 1440×900 and 390×844: no page errors, failed
+  requests or outside requests. About 60 fps on an RTX 5060 Ti. Play, pause, reverse, true scale and every
+  zoom stop work. With the OpenGL backend the picture is badly washed out; see below.
+- Tested only on Linux with an NVIDIA card. Windows, macOS and real phones have not been tested.
 
 ## Known flaws, left as built
 
+- **White-out on some graphics backends.** With Chrome's OpenGL backend (Linux, NVIDIA) the opening view and
+  several others are flooded with white, in 6 of 6 loads. Vulkan was fine in 6 of 6. Cause: the orbit-line shader in
+  `src/scene/orbits.js` computes `pow(1.0 - vAge, 2.4)`. Anti-aliasing can push `vAge` just above 1, which
+  gives NaN in a few pixels, and on that backend the bloom pass turns them into huge brightness. Guarding it as
+  `pow(max(0.0, 1.0 - vAge), 2.4)` cured every view tested. Found after publishing, and not applied here.
 - **Ruler markers drift under the mouse.** On hover or drag, CSS `scale: 1.35` also multiplies the marker's
   `translateX`, so it is drawn 35% too far right and can leave the panel. The value being set is correct,
   and the marker returns once the pointer moves away.
