@@ -590,13 +590,13 @@
       }
     },
     {
-      model: "Claude Opus 5.6, extra effort (clean one-shot session)",
+      model: "Claude Opus 5.6, extra effort (clean one-shot session, two bugs patched after)",
       date: "2026-12-23",
       name: "Orrery (Opus 5.6)",
       href: "orrery-opus-5-6/",
       src: "https://github.com/bfox55/solaris/tree/master/orrery-opus-5-6",
       standout: "The bench's most data-driven build, and one continuous zoom from a planet's surface to the edge of the mapped universe. 30,613 catalogued stars sit at their measured distances and drift at their measured speeds, 23,800 real asteroids and icy bodies follow their own orbits, and the outermost view plots 43,046 real galaxies from the 2MASS Redshift Survey. Planets wear real maps, and moon and ring shadows come from true geometry. Two matching rulers run the whole thing: one zooms through space, the other sets time from real time to 10 million years per second, forwards or backwards. A true-scale toggle, date jumps to eclipses and comets, a phone layout, and 29 passing tests that check positions against JPL Horizons.",
-      tradeoff: "On some graphics setups the picture is flooded with white: it happened every time in Chrome on Linux with OpenGL, and never with Vulkan. One unguarded line in the orbit shader causes it. The ruler markers also have a visible bug: under the mouse they are drawn 35% too far right, though the value they set is correct. Galaxy-cluster names are hard to read against the map. Four dwarf planets use invented surfaces, gaps in some moon maps are filled in, and the Milky Way seen from outside is a model. Planet positions are only illustrative beyond a few thousand years. With Vulkan the view resets once while loading. It is about 22 MB, because it ships real textures and catalogues.",
+      tradeoff: "Not a pure one-shot any more: two bugs were patched after the run. As built, the picture flooded with white on some graphics setups, and the ruler markers were drawn too far right under the mouse. The untouched original is linked in PROVENANCE.md. Galaxy-cluster names are hard to read against the map. Four dwarf planets use invented surfaces, gaps in some moon maps are filled in, and the Milky Way seen from outside is a model. Planet positions are only illustrative beyond a few thousand years. With Vulkan the view resets once while loading. It is about 22 MB, because it ships real textures and catalogues.",
       credit: "Planet maps: Solar System Scope (CC BY 4.0). Moon maps and Milky Way panorama: NASA. Stars: HYG Database (CC BY-SA 4.0). Constellations: d3-celestial (BSD-3-Clause). Galaxies: 2MASS Redshift Survey. Orbits: NASA/JPL. Details in orrery-opus-5-6/PROVENANCE.md.",
       spec: {
         "Element set": "JPL approximate elements with rates; Moon from a truncated ELP-2000/82 series; other moons fitted to Horizons",
@@ -608,7 +608,7 @@
         "Starfield": "30,613 HYG catalogue stars with real distances and motions + NASA Milky Way panorama + 43,046 2MRS galaxies",
         "three.js": "bundled 0.188.0 via Vite, no CDN",
         "Files": "index.html + 45 assets (JS/CSS/fonts/textures/data) + source",
-        "Tests": "yes — 29, positions checked against JPL Horizons"
+        "Tests": "yes — 29, positions checked against JPL Horizons (+2 added with the patches)"
       }
     }
   ];

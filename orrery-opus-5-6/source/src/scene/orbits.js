@@ -25,7 +25,8 @@ const FRAG = /* glsl */ `
   varying float vSide, vAge;
   void main() {
     float edge = 1.0 - smoothstep(0.35, 1.0, abs(vSide));
-    float trail = mix(0.16 + 0.84 * pow(1.0 - vAge, 2.4), 0.6, uEven);
+    // MSAA can extrapolate vAge past 1; pow() of a negative is NaN, which bloom spreads over the screen.
+    float trail = mix(0.16 + 0.84 * pow(max(0.0, 1.0 - vAge), 2.4), 0.6, uEven);
     gl_FragColor = vec4(uColor, edge * trail * uOpacity);
   }
 `;
