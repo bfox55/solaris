@@ -21,7 +21,7 @@ const FRAG = /* glsl */ `
   void main() {
     float x = abs(vUv.x - 0.5) * 2.0;
     float body = exp(-x * x * 5.0) * (1.0 - smoothstep(0.7, 1.0, x));
-    float along = pow(1.0 - vUv.y, 1.7) * smoothstep(0.0, 0.015, vUv.y);
+    float along = pow(max(0.0, 1.0 - vUv.y), 1.7) * smoothstep(0.0, 0.015, vUv.y);
     float streak = mix(1.0, 0.45 + 0.9 * n1(vUv.x * 26.0 + n1(vUv.y * 5.0 - uTime * 0.25) * 1.2), uStreak);
     gl_FragColor = vec4(uColor * body * along * streak * uStrength, 1.0);
   }

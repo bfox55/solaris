@@ -30,7 +30,7 @@ implementation, and no shared code between runs:
 | 13 | Orrery (Hermes III) | Qwen4-35B-A3B Heretic (NVFP4), Basalt on one RTX 5060 Ti (local, via Hermes, thinking xhigh) | [`/hermes-orrery-3/`](https://bfox55.github.io/solaris/hermes-orrery-3/) |
 | 14 | Orbita | GPT-6.3 Astra (community build by Joe Jordan) | [`/orbita/`](https://bfox55.github.io/solaris/orbita/) |
 | 15 | Orrery (Hermes IV) | Qwen4-35B-A3B Heretic (NVFP4, nvfp4 KV cache), Basalt on one RTX 5060 Ti (local, via Hermes, thinking low) | [`/hermes-orrery-4/`](https://bfox55.github.io/solaris/hermes-orrery-4/) |
-| 16 | Orrery (Opus 5.6) | Claude Opus 5.6, extra effort (clean one-shot session) | [`/orrery-opus-5-6/`](https://bfox55.github.io/solaris/orrery-opus-5-6/) |
+| 16 | Orrery (Opus 5.6) | Claude Opus 5.6, extra effort (clean one-shot session, two bugs patched after) | [`/orrery-opus-5-6/`](https://bfox55.github.io/solaris/orrery-opus-5-6/) |
 
 ## Layout
 

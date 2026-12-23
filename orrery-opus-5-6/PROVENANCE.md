@@ -14,9 +14,26 @@
   mention of this bench or its earlier runs, and no reads of them. The session had internet access and
   used it to download public textures and catalogues.
 - **Self-iteration:** the model tested and revised its own work in that one session: about 52 minutes,
-  87 tool calls. No human or other session edited the result.
-- **Packaging for this repo:** `vite build` of the finished source, unmodified. This file, the licence
-  texts and the `source/` copy were added.
+  87 tool calls.
+- **Patched after the run:** two bugs were fixed later the same day by a separate session; see the next section.
+  Everything else is as the model left it.
+- **Packaging for this repo:** `vite build` of the source. This file, the licence texts and the `source/`
+  copy were added.
+
+## Patches after the run
+
+The untouched one-shot result is kept in the history:
+[`58d4a97`](https://github.com/bfox55/solaris/tree/58d4a97/orrery-opus-5-6).
+
+1. **White-out.** With Chrome's OpenGL backend (Linux, NVIDIA) the opening view and several others were flooded with
+   white, in 6 of 6 loads; Vulkan was fine. `pow(1.0 - vAge, 2.4)` in the orbit-line shader gave NaN where
+   anti-aliasing pushed `vAge` just above 1, and the bloom pass turned those few pixels into huge brightness.
+   The base is now guarded with `max(0.0, …)` in `src/scene/orbits.js`, and in the comet tail
+   (`src/scene/comet.js`), which had the same fault.
+2. **Ruler markers.** On hover or drag, CSS `scale: 1.35` also multiplied the marker's `translateX`, so it was
+   drawn 35% too far right. `src/ui/ruler.js` now positions it with the `translate` property.
+
+`test/rendering.test.js` was added to cover both.
 
 ## Layout
 
@@ -40,23 +57,15 @@
 
 ## Checked before publishing
 
-- 29 of 29 tests pass (`npm test`). They compare positions with JPL Horizons: planets within 0.25°, the
+- 31 of 31 tests pass (`npm test`): 29 from the run and 2 added with the patches. The originals compare positions with JPL Horizons: planets within 0.25°, the
   Moon within 0.1°, Ceres within 4°, and the 2 August 2027 eclipse shadow landing on Egypt.
-- Loaded from a subpath in Chrome with the Vulkan backend at 1440×900 and 390×844: no page errors, failed
-  requests or outside requests. About 60 fps on an RTX 5060 Ti. Play, pause, reverse, true scale and every
-  zoom stop work. With the OpenGL backend the picture is badly washed out; see below.
+- Loaded from a subpath in Chrome with the OpenGL and Vulkan backends at 1280×900, and with OpenGL at 390×844: no page
+  errors or failed requests, and no NaN pixels in 16 views covering every zoom stop, six bodies, true
+  scale and Halley's Comet near the Sun. About 60 fps on an RTX 5060 Ti before the patches.
 - Tested only on Linux with an NVIDIA card. Windows, macOS and real phones have not been tested.
 
 ## Known flaws, left as built
 
-- **White-out on some graphics backends.** With Chrome's OpenGL backend (Linux, NVIDIA) the opening view and
-  several others are flooded with white, in 6 of 6 loads. Vulkan was fine in 6 of 6. Cause: the orbit-line shader in
-  `src/scene/orbits.js` computes `pow(1.0 - vAge, 2.4)`. Anti-aliasing can push `vAge` just above 1, which
-  gives NaN in a few pixels, and on that backend the bloom pass turns them into huge brightness. Guarding it as
-  `pow(max(0.0, 1.0 - vAge), 2.4)` cured every view tested. Found after publishing, and not applied here.
-- **Ruler markers drift under the mouse.** On hover or drag, CSS `scale: 1.35` also multiplies the marker's
-  `translateX`, so it is drawn 35% too far right and can leave the panel. The value being set is correct,
-  and the marker returns once the pointer moves away.
 - **Startup hiccup on some graphics backends.** With Chrome's Vulkan backend the WebGL context is lost
   once during loading and restored about a second later. It did not happen with the OpenGL backend.
 - **Galaxy-cluster names** are hard to read against the galaxy map.

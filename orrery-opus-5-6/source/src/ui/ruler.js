@@ -56,7 +56,8 @@ export class Ruler {
     this.draw();
   }
 
-  place() { this.thumb.style.transform = `translateX(${this.position * (this.width ?? 0)}px)`; }
+  /** Uses `translate`, not `transform`: the hover `scale` would multiply a transform's offset too. */
+  place() { this.thumb.style.translate = `${this.position * (this.width ?? 0)}px`; }
 
   draw() {
     const w = this.width; if (!w) return;
