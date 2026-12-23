@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090c" />
+    <meta name="description" content="Fly from the surface of Mars to the edge of the mapped universe, with time running as fast as you like." />
+    <title>Orrery</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2308090c'/><ellipse cx='16' cy='16' rx='12' ry='5' fill='none' stroke='%23ffc774' stroke-width='1.6' transform='rotate(-24 16 16)'/><circle cx='16' cy='16' r='4.4' fill='%23ffc774'/></svg>" />
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="view" aria-label="3D view of the universe. Drag to look around, scroll to zoom, click a body to visit it."></canvas>
+      <div id="labels" aria-hidden="true"></div>
+    </div>
+
+    <main id="hud" hidden>
+      <nav id="bodies" class="panel" aria-label="Solar system bodies"></nav>
+      <section id="space" class="panel ruler-panel" aria-label="Zoom">
+        <p class="readout" id="span"></p>
+      </section>
+      <div id="tools">
+        <div class="segmented" role="radiogroup" aria-label="Size and distance">
+          <button role="radio" data-scale="0" aria-checked="true" title="Planets enlarged and distances shortened so everything is visible (T)">Enlarged</button>
+          <button role="radio" data-scale="1" aria-checked="false" title="Real sizes and distances (T)">True scale</button>
+        </div>
+        <button id="menu-button" class="icon-button panel" aria-label="View options" aria-haspopup="true" aria-expanded="false" title="View options"></button>
+      </div>
+      <aside id="facts" class="panel" aria-live="off"></aside>
+      <section id="time" class="panel ruler-panel" aria-label="Time controls"></section>
+    </main>
+
+    <div id="menu" class="panel popover" hidden></div>
+    <div id="calendar" class="panel popover" hidden></div>
+    <button id="show-hud" class="panel" hidden>Show controls</button>
+    <div id="toast" role="status"></div>
+
+    <div id="loading">
+      <div>
+        <h1>Orrery</h1>
+        <div class="bar" role="progressbar" aria-label="Loading"><i></i></div>
+        <p>Loading planets, stars and galaxies</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
